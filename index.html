@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عيادة الإحسان</title>
+
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<header>
+    <h1>عيادة الإحسان لطب وجراحة الفم و الأسنان</h1>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>ابتسامة مثالية 🦷</h1>
+        <p>نصنع لك ابتسامة تعكس ثقتك وجمالك</p>
+        <button onclick="scrollToBooking()">احجز الآن</button>
+    </div>
+</section>
+
+<section class="section">
+    <h2>خدماتنا المتكاملة</h2>
+    <div class="services">
+
+        <!-- تبييض -->
+        <div class="card">
+            <img src="images/8.jpg">
+            <div class="content">
+                <h3>تبييض الأسنان ✨</h3>
+                <p>
+                احصل على ابتسامة ناصعة البياض باستخدام أحدث تقنيات التبييض الاحترافية، 
+                نتائج فورية وآمنة تمنحك إشراقة تدوم طويلاً وتعزز ثقتك بنفسك.
+                </p>
+            </div>
+        </div>
+
+        <!-- حشوات -->
+        <div class="card">
+            <img src="images/11.jpg">
+            <div class="content">
+                <h3>حشوات الأسنان 🦷</h3>
+                <p>
+                نقدم جميع أنواع الحشوات العلاجية والتجميلية بأحدث المواد العالمية، 
+                بدقة عالية للحفاظ على شكل السن الطبيعي واستعادة قوته ووظيفته.
+                </p>
+            </div>
+        </div>
+
+        <!-- حشوات تجميلية -->
+        <div class="card">
+            <img src="images/7.jpg">
+            <div class="content">
+                <h3>حشوات تجميلية 💎</h3>
+                <p>
+                حشوات بلون الأسنان الطبيعي تمنحك مظهراً مثالياً بدون أي فرق، 
+                مصممة بعناية لتندمج مع ابتسامتك وتعيد جمالها بشكل راقي.
+                </p>
+            </div>
+        </div>
+
+        <!-- تصفية -->
+        <div class="card">
+            <img src="images/6.jpg">
+            <div class="content">
+                <h3>تصفية وتنظيف عميق 🧼</h3>
+                <p>
+                إزالة الجير والترسبات بدقة عالية مع تنظيف عميق للثة، 
+                للحفاظ على صحة فمك ومنح أسنانك نظافة ولمعان مثالي.
+                </p>
+            </div>
+        </div>
+
+        <!-- قلع -->
+        <div class="card">
+            <img src="images/2.jpg">
+            <div class="content">
+                <h3>قلع الأسنان ⚕️</h3>
+                <p>
+                إجراء القلع بأحدث التقنيات وبأقل ألم ممكن، 
+                مع عناية فائقة لضمان راحتك وسلامتك خلال وبعد العلاج.
+                </p>
+            </div>
+        </div>
+
+        <!-- تركيبات -->
+        <div class="card">
+            <img src="images/4.jpg">
+            <div class="content">
+                <h3>تركيبات الأسنان 👑</h3>
+                <p>
+                حلول متقدمة لتعويض الأسنان التالفة بتركيبات ثابتة عالية الجودة، 
+                تمنحك مظهراً طبيعياً وقوة تدوم لسنوات.
+                </p>
+            </div>
+        </div>
+
+        <!-- أطقم -->
+        <div class="card">
+            <img src="images/5.jpg">
+            <div class="content">
+                <h3>الأطقم السنية 🦷</h3>
+                <p>
+                تصميم أطقم مريحة ودقيقة تعيد لك القدرة على الأكل والتحدث بثقة، 
+                مع مظهر طبيعي يناسب شكل ابتسامتك.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+<section class="section">
+    <h2>نتائجنا</h2>
+    <div class="gallery">
+        <img src="images/1.jpg">
+        <img src="images/3.jpg">
+        <!-- <img src="https://images.unsplash.com/photo-1598257006626-48b0c252070d"> -->
+    </div>
+</section>
+
+<section class="section" id="booking">
+    <h2>حجز موعد</h2>
+    <form onsubmit="sendWhats(event)">
+        <input type="text" id="name" placeholder="الاسم" required>
+        <input type="tel" id="phone" placeholder="رقم الهاتف" required>
+        <textarea id="note" placeholder="ملاحظات"></textarea>
+        <button class="submit">إرسال</button>
+    </form>
+</section>
+
+<a class="whatsapp" onclick="openWhats()">💬</a>
+
+<script>
+function scrollToBooking(){
+    document.getElementById("booking").scrollIntoView({behavior:"smooth"});
+}
+
+/* Scroll Animation */
+let cards=document.querySelectorAll('.card');
+window.addEventListener('scroll',()=>{
+    cards.forEach(card=>{
+        let pos=card.getBoundingClientRect().top;
+        if(pos<window.innerHeight-100){
+            card.classList.add('show');
+        }
+    });
+});
+
+function sendWhats(e){
+    e.preventDefault();
+    let name=document.getElementById("name").value;
+    let phone=document.getElementById("phone").value;
+    let note=document.getElementById("note").value;
+
+    let msg=`مرحباً، أود حجز موعد 🦷
+الاسم: ${name}
+الهاتف: ${phone}
+${note}`;
+
+    window.open("https://wa.me/967730383620?text="+encodeURIComponent(msg));
+}
+
+function openWhats(){
+    window.open("https://wa.me/967730383620");
+}
+</script>
+<footer style="
+    padding:40px 20px;
+    text-align:center;
+    background:rgba(0,0,0,0.6);
+    backdrop-filter:blur(10px);
+    border-top:1px solid rgba(255,255,255,0.1);
+">
+
+    <h2 style="
+        font-size:22px;
+        margin-bottom:10px;
+        background:linear-gradient(45deg,#00f5ff,#9d00ff);
+        -webkit-background-clip:text;
+        color:transparent;
+    ">
+        تحت إشراف
+    </h2>
+
+    <h3 style="font-size:20px; color:#fff; margin-bottom:10px;">
+        الدكتورة / سميه إبراهيم عبد الحميد
+    </h3>
+
+    <p style="font-size:14px; color:#aaa; max-width:500px; margin:auto; line-height:1.7;">
+        نلتزم بتقديم أعلى مستويات الرعاية الطبية في مجال طب وجراحة الفم والأسنان،
+        مع الحرص على الجودة والراحة لضمان أفضل تجربة علاجية لمرضانا.
+    </p>
+
+    <div style="margin-top:20px; font-size:13px; color:#777;">
+        © 2026 جميع الحقوق محفوظة - عيادة الإحسان
+    </div>
+
+</footer>
+
+
+</style>
+
+</style>
+
+</body>
+</html>
